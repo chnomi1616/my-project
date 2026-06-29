@@ -1,0 +1,26 @@
+name: Hands-on Practice Workflow
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  practice-job:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Step 1 - Get the code
+        uses: actions/checkout@v4
+
+      - name: Step 2 - Check the Server OS
+        run: cat /etc/os-release
+
+      - name: Step 3 - List all project files
+        run: ls -la
+
+      - name: Step 4 - Simulate a build process
+        run: |
+          echo "Starting the build process..."
+          sleep 3
+          echo "Build complete!"
