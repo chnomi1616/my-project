@@ -1,4 +1,4 @@
-name: Hands-on Practice Workflow
+name: Build and Push to Docker Hub
 
 on:
   push:
@@ -6,21 +6,25 @@ on:
       - main
 
 jobs:
-  practice-job:
+  docker-pipeline:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Step 1 - Get the code
+      - name: Step 1 - Get the project code
         uses: actions/checkout@v4
 
-      - name: Step 2 - Check the Server OS
-        run: cat /etc/os-release
+      - name: Step 2 - Log in to Docker Hub
+        uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOCKER_USERNAME }}
+          password: ${{ secrets.DOCKER_PASSWORD }}
 
-      - name: Step 3 - List all project files
-        run: ls -la
+      - name: Step 3 - Set up Docker Build environment
+        uses: docker/setup-buildx-action@v3
 
-      - name: Step 4 - Simulate a build process
-        run: |
-          echo "Starting the build process..."
-          sleep 3
-          echo "Build complete!"
+      - name: Step 4 - Build and Push the Image
+        uses: docker/build-push-action@v5
+        with:
+          context: .
+          push: true
+          tags: ${{ secrets.DOCKER_USERNAME }}/todo-backend:latest
